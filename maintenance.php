@@ -445,19 +445,15 @@ if (!empty($_REQUEST['action'])) {
 }
 
 //create a boolean value to represent if show_all is enabled
-	$show_all = !empty($_REQUEST['show']) && $_REQUEST['show'] === 'all' && permission_exists('maintenance_show_all');
+$show_all = !empty($_REQUEST['show']) && $_REQUEST['show'] === 'all' && permission_exists('maintenance_show_all');
 
 //order by
-if (!empty($_REQUEST['order_by'])) {
-	$order_by = $_REQUEST['order_by'];
-} else {
-	$order_by = '';
-}
+$order_by = $_REQUEST['order_by'] ?? '';
 
 //paging
-$rows_per_page = $_SESSION['domain']['paging']['numeric'] ?? 50;
+$rows_per_page = $settings->get('domain', 'paging', 50);
 if (!empty($_REQUEST['page'])) {
-	$page = $_REQUEST['page'];
+	$page = filter_var($_REQUEST['page'], FILTER_VALIDATE_INT);
 	$offset = $rows_per_page * $page;
 } else {
 	$page = 0; // default to the first page if not specified
@@ -465,10 +461,10 @@ if (!empty($_REQUEST['page'])) {
 }
 
 //load the global settings only
-$default_settings = new settings(['database' => $database]);
+$global_default_settings = new settings(['database' => $database]);
 
 //get the list in the default settings
-$classes = $default_settings->get('maintenance', 'application', []);
+$classes = $global_default_settings->get('maintenance', 'application', []);
 
 //get the display array
 $maintenance_apps = [];
@@ -503,8 +499,7 @@ if ($show_all) {
 			}
 		}
 	}
-}
-else {
+} else {
 	//use the settings object to get the maintenance apps and their values
 	foreach ($classes as $maintainer) {
 		$domain_settings = new settings(['database' => $database, 'domain_uuid' => $_SESSION['domain_uuid'] ?? $domain_uuid]);
@@ -721,8 +716,8 @@ foreach ($maintenance_apps as $class => $app_settings) {
 			echo "<td>&nbsp;</td>";
 			echo "<td>&nbsp;</td>";
 		}
-            $last_run = maintenance_last_run($default_settings, $database, $class);
-            $next_run = maintenance_next_run($default_settings);
+            $last_run = maintenance_last_run($global_default_settings, $database, $class);
+            $next_run = maintenance_next_run($global_default_settings);
             echo "<td class='no-wrap'>".escape($last_run)."</td>";
             echo "<td class='no-wrap'>".escape($next_run)."</td>";
             echo "<td class='no-link center'>";
@@ -779,8 +774,8 @@ foreach ($maintenance_apps as $class => $app_settings) {
 				echo "<td>&nbsp;</td>";
 				echo "<td>&nbsp;</td>";
 			}
-                $last_run = maintenance_last_run($default_settings, $database, $class, $domain_uuid);
-                $next_run = maintenance_next_run($default_settings);
+                $last_run = maintenance_last_run($global_default_settings, $database, $class, $domain_uuid);
+                $next_run = maintenance_next_run($global_default_settings);
                 $run_class = maintenance_log_application($database, $class);
                 echo "<td class='no-wrap'>".escape($last_run)."</td>";
                 echo "<td class='no-wrap'>".escape($next_run)."</td>";
