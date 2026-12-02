@@ -57,7 +57,6 @@ class maintenance {
 	 */
 	public static function get_domains(database $database): array {
 		$domains = [];
-		$status_string = $domain_status ? 'true' : 'false';
 		$sql = "select domain_uuid, domain_name from v_domains";
 		$result = $database->select($sql);
 		if (!empty($result)) {
