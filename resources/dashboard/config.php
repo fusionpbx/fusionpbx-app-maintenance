@@ -29,7 +29,7 @@
 $array['dashboard_widgets'][$x]['dashboard_uuid'] = '3e2cbaa4-2bec-41b2-a626-999a59b8b19c';
 $array['dashboard_widgets'][$x]['dashboard_widget_uuid'] = '7ce1d732-06b4-4834-ac8f-c18d8fab81e0';
 $array['dashboard_widgets'][$x]['widget_name'] = 'Maintenance';
-$array['dashboard_widgets'][$x]['widget_path'] = 'app/maintenance/resources/dashboard/maintenance.php';
+$array['dashboard_widgets'][$x]['widget_path'] = 'maintenance/maintenance';
 $array['dashboard_widgets'][$x]['widget_icon'] = '';
 $array['dashboard_widgets'][$x]['widget_url'] = '';
 $array['dashboard_widgets'][$x]['widget_target'] = 'self';

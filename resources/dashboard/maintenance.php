@@ -37,14 +37,10 @@
 //create a token
 	$token = (new token())->create($_SERVER['PHP_SELF']);
 
-//check permisions
+//check permissions
 	require_once dirname(__DIR__, 4) . "/resources/check_auth.php";
-	if (permission_exists('xml_cdr_view')) {
-		//access granted
-	}
-	else {
-		echo "access denied";
-		exit;
+	if (!permission_exists('maintenance_view')) {
+		return;
 	}
 
 //define constants to use for a three position checkbox
@@ -53,7 +49,7 @@
 	const CHECKBOX_CHECKED = 1;
 
 //process database post
-	if (!empty($_POST['database_retention_days'])) {
+	if (!empty($_POST['database_retention_days']) && permission_exists('maintenance_edit')) {
 		$records = [];
 		$update_permissions = new permissions($database);
 		$index = 0;
@@ -97,7 +93,7 @@
 	}
 
 //process filesystem post
-	if (!empty($_POST['filesystem_retention_days'])) {
+	if (!empty($_POST['filesystem_retention_days']) && permission_exists('maintenance_edit')) {
 		$records = [];
 		$index = 0;
 		$update_permissions = new permissions($database);
