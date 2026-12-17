@@ -193,7 +193,10 @@ class maintenance_service extends service {
 
 		//check for the hostname to ensure we are supposed to run on this server
 		//clusters should only run one maintenance service per cluster
-		$this->enabled = $this->enabled && $this->settings->get('maintenance', 'hostname', gethostname());
+		$hostname = $this->settings->get('maintenance', 'hostname', null);
+		if ($hostname !== null) {
+			$this->enabled = $this->enabled && ($hostname === gethostname());
+		}
 	}
 
 	/**
