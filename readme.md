@@ -42,17 +42,16 @@ Quickly create new maintenance applications by adding a ``public static function
 ### Clone this repo to FusionPBX app folder:
 
 ```
-sudo git clone https://github.com/fusionpbx/fusionpbx-app-maintenance /var/www/fusionpbx/app/maintenance
-sudo chown -R www-data:www-data /var/www/fusionpbx/app/maintenance
+git clone https://github.com/fusionpbx/fusionpbx-app-maintenance /var/www/fusionpbx/app/maintenance
+chown -R www-data:www-data /var/www/fusionpbx/app/maintenance
+
 ```
 
 ### Install as a service for Systemd based Linux (Debian, Ubuntu, CentOS, etc)
 
 ```
-sudo cp /var/www/fusionpbx/app/maintenance/resources/service/debian.service /etc/systemd/system/maintenance.service
-sudo systemctl daemon-reload
-sudo systemctl enable maintenance
-sudo systemctl start maintenance
+cd /var/www/fusionpbx
+php core/upgrade/upgrade.php --services
 ```
 
 ### Other system types
